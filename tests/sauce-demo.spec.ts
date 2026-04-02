@@ -1,4 +1,4 @@
-import { expect, test } from './fixtures';
+import { expect, test } from '../fixture/fixture';
 
 test.describe('Sauce Demo assignment scenarios', () => {
   
