@@ -22,8 +22,23 @@ export default defineConfig({
   /* Opt out of parallel tests on CI. */
   workers: process.env.CI ? 1 : undefined,
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
-  reporter: 'html',
-  /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
+  reporter: [
+    ['html', { open: 'on-failure' }], 
+    ['json'],
+    ['blob'],
+    ['line'],
+    ['dot'],
+    ['json'],
+    ['list']
+    
+  ],
+
+  expect: {
+    /**
+     * Maximum time expect() should wait for the condition to be met.
+    /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
+    timeout: 5000,
+  },
   use: {
     /* Base URL to use in actions like `await page.goto('')`. */
     baseURL: 'https://www.saucedemo.com',
@@ -33,7 +48,8 @@ export default defineConfig({
     screenshot: 'only-on-failure',
     video: 'retain-on-failure',
     headless: false,
-    ignoreHTTPSErrors: false
+    ignoreHTTPSErrors: false,
+    timezoneId:'Asia/Kolkata'
   },
 
   /* Configure projects for major browsers */
